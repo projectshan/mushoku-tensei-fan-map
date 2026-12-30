@@ -1,0 +1,26 @@
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/terrain/*.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/intro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/terrain/L*/*
+  Cache-Control: public, max-age=86400
+
+/terrain/*.bin
+  Cache-Control: public, max-age=86400
+
+/terrain/*.png
+  Cache-Control: public, max-age=86400
+
+/*
+  X-Content-Type-Options: nosniff

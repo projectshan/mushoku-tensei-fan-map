@@ -1,0 +1,29 @@
+{
+  "name": "mushoku-tensei-fan-map",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Unofficial open-source interactive 3D WebGL2 world atlas & Rudeus Journey Tracker for Mushoku Tensei.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/projectshan/mushoku-tensei-fan-map.git"
+  },
+  "homepage": "https://mushoku-tensei-fan-map.pages.dev/",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "tsc --noEmit",
+    "test": "node --experimental-strip-types --no-warnings --test 'test/*.test.ts'",
+    "audit": "node scripts/audit_public.mjs"
+  },
+  "dependencies": {
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "@types/three": "0.186.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.7"
+  }
+}

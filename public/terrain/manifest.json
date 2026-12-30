@@ -1,0 +1,2813 @@
+{
+  "tool": "terrain_bake 7",
+  "settings": {
+    "px_per_cell": 64,
+    "tile": 256,
+    "levels": 5,
+    "seed": 414,
+    "coast_lift": 0.004,
+    "inland_rise": 0.03,
+    "inland_cells": 2.0,
+    "plains_amp": 0.012,
+    "plains_freq": 1.1,
+    "shelf_cells": 0.8,
+    "mtn_ramp_cells": 0.45,
+    "mtn_freq": 2.6,
+    "mtn_floor": 0.3,
+    "mtn_peak_cells": 0.33,
+    "mtn_base": 0.4,
+    "mtn_detail": 0.15,
+    "mtn_warp_cells": 0.1,
+    "skirt_cells": 0.35,
+    "skirt_height": 0.12,
+    "forest_feather": 0.07,
+    "valley_wood_cells": 0.07,
+    "meander_cells": 0.05,
+    "meander_step": 0.01,
+    "meander_wave": 0.3,
+    "dune_bend": 3.0,
+    "foot_wobble": 0.12,
+    "foot_cells": 0.6,
+    "foot_height": 0.16,
+    "ridge_mix": 0.82,
+    "tall_range": 0.45,
+    "highland_cells": 0.75,
+    "hill_freq": 3.0,
+    "dune_angle_deg": 30,
+    "dune_slip": 0.3,
+    "dune_stop_cells": 0.03,
+    "dune_flat_cells": 0.18,
+    "savanna_cover": 0.1,
+    "lake_shore_pct": 10,
+    "river_bank_cells": 0.08,
+    "beach_cells": 0.05,
+    "rock_level": 0.25,
+    "rock_slope": 0.7,
+    "coast_fade_cells": 0.05,
+    "coast_exact_cells": 0.08,
+    "coast_ramp_cells": 0.03,
+    "lake_smooth_cells": 0.06,
+    "lake_shore_slope": 0.1,
+    "water_step": 0.0003,
+    "zone_px_per_cell": 8,
+    "zone_blend_cells": 0.4,
+    "region_px_per_cell": 32,
+    "region_field_cells": 0.25,
+    "region_dash_cells": 0.12,
+    "region_coast_cells": 0.02
+  },
+  "input_hash": "f08fb01c219a6d10aba45f8b37ae428cf7f53734b965fe44ba2746ca36008590",
+  "inputs": {
+    "terrain.geojson": "fe7ca9679c48fd480df565c1d7c5ab200568da3a2b85d5f04e9daf0d6ee56d1b",
+    "coast.geojson": "2892d527b329ad44b3e2851ad8273413a2be15b853a3b9c0a9d0330aea8516c7",
+    "world.json": "8f39f8521c040321f0826c40c3fb367af2804e6ff1dc3f077f1d8f573c7b773f",
+    "regions.geojson": "535d158a6d6507094ad82db2702e46ee879dee061ba68d5f26407c5e09825a69",
+    "towns": "7e8e9c9da698e4279078791a739a8025b358c10bc3f77c9cc0720baf41ee6dab"
+  },
+  "frame": [0.53, 0.41, 43.63, 30.08],
+  "raster_cells": [44, 32],
+  "height": {
+    "max_height_cells": 0.6,
+    "sea_level": 0.05,
+    "encoding": "16-bit grey, value / 65535 * max_height_cells = height in cells"
+  },
+  "info": {
+    "r": "material id",
+    "g": "distance to the coast: ((g - 128) / 127)^2 cells, land above 128, sea 127 and below",
+    "b": "highland: 255 on and round a mountain range, easing to 0 (2026-10-15; was the towns' flatten mask)",
+    "a": "inland water surface minus the ground: (a - 128) * water_step on the height scale, water above 128"
+  },
+  "zones": {
+    "file": "zones.png",
+    "px_per_cell": 8,
+    "channels": ["cold", "arid", "barren", "lush"],
+    "lush_areas": [[8.25, 7.85, 1.95, 0.52, 0.6, 0.45]],
+    "sha256": "5f4c52dd10b2b0de9db1a4d21b5c466ac17d3bb0a144de8f576fa6630c70bfd2"
+  },
+  "regions": {
+    "file": "regions.png",
+    "ids": "region_ids.png",
+    "px_per_cell": 32,
+    "field_cells": 0.25,
+    "dash_cells": 0.12,
+    "list": [
+      {
+        "id": "asura-kingdom",
+        "kind": "country",
+        "conf": "ESTIMATED",
+        "rank": "top",
+        "layer": "countries",
+        "parent": null
+      },
+      {
+        "id": "northern-territories",
+        "kind": "region",
+        "conf": "ESTIMATED",
+        "rank": "top",
+        "layer": "countries",
+        "parent": null
+      },
+      {
+        "id": "holy-country-of-millis",
+        "kind": "country",
+        "conf": "ESTIMATED",
+        "rank": "top",
+        "layer": "countries",
+        "parent": null
+      },
+      {
+        "id": "fittoa-region",
+        "kind": "region",
+        "conf": "ESTIMATED",
+        "rank": "sub",
+        "layer": "countries",
+        "parent": "asura-kingdom"
+      },
+      {
+        "id": "donati-region",
+        "kind": "region",
+        "conf": "ESTIMATED",
+        "rank": "sub",
+        "layer": "countries",
+        "parent": "asura-kingdom"
+      },
+      {
+        "id": "milbotts-region",
+        "kind": "region",
+        "conf": "ESTIMATED",
+        "rank": "sub",
+        "layer": "countries",
+        "parent": "asura-kingdom"
+      },
+      {
+        "id": "duchy-of-neris",
+        "kind": "country",
+        "conf": "ESTIMATED",
+        "rank": "top",
+        "layer": "countries",
+        "parent": "northern-territories"
+      },
+      {
+        "id": "ranoa-kingdom",
+        "kind": "country",
+        "conf": "ESTIMATED",
+        "rank": "top",
+        "layer": "countries",
+        "parent": "northern-territories"
+      },
+      {
+        "id": "duchy-of-basherant",
+        "kind": "country",
+        "conf": "ESTIMATED",
+        "rank": "top",
+        "layer": "countries",
+        "parent": "northern-territories"
+      },
+      {
+        "id": "biheiril-kingdom",
+        "kind": "country",
+        "conf": "ESTIMATED",
+        "rank": "top",
+        "layer": "countries",
+        "parent": "northern-territories"
+      },
+      {
+        "id": "conflict-zone",
+        "kind": "region",
+        "conf": "ESTIMATED",
+        "rank": "top",
+        "layer": "countries",
+        "parent": null
+      },
+      {
+        "id": "shirone-kingdom",
+        "kind": "country",
+        "conf": "ESTIMATED",
+        "rank": "top",
+        "layer": "countries",
+        "parent": null
+      },
+      {
+        "id": "kikka-kingdom",
+        "kind": "country",
+        "conf": "ESTIMATED",
+        "rank": "top",
+        "layer": "countries",
+        "parent": null
+      },
+      {
+        "id": "sanakia-kingdom",
+        "kind": "country",
+        "conf": "ESTIMATED",
+        "rank": "top",
+        "layer": "countries",
+        "parent": null
+      },
+      {
+        "id": "king-dragon-kingdom",
+        "kind": "country",
+        "conf": "ESTIMATED",
+        "rank": "top",
+        "layer": "countries",
+        "parent": null
+      },
+      {
+        "id": "beastmen-territory",
+        "kind": "race-land",
+        "conf": "ESTIMATED",
+        "rank": "race",
+        "layer": "race-lands",
+        "parent": null
+      },
+      {
+        "id": "hobbit-territory",
+        "kind": "race-land",
+        "conf": "ESTIMATED",
+        "rank": "race",
+        "layer": "race-lands",
+        "parent": null
+      },
+      {
+        "id": "elf-territory",
+        "kind": "race-land",
+        "conf": "ESTIMATED",
+        "rank": "race",
+        "layer": "race-lands",
+        "parent": null
+      },
+      {
+        "id": "dwarf-territory",
+        "kind": "race-land",
+        "conf": "ESTIMATED",
+        "rank": "race",
+        "layer": "race-lands",
+        "parent": null
+      },
+      {
+        "id": "conflict-zone#1",
+        "kind": "region",
+        "conf": "ESTIMATED",
+        "rank": "sub",
+        "layer": "countries",
+        "parent": "conflict-zone",
+        "alias": "conflict-zone"
+      },
+      {
+        "id": "conflict-zone#2",
+        "kind": "region",
+        "conf": "ESTIMATED",
+        "rank": "sub",
+        "layer": "countries",
+        "parent": "conflict-zone",
+        "alias": "conflict-zone"
+      },
+      {
+        "id": "conflict-zone#3",
+        "kind": "region",
+        "conf": "ESTIMATED",
+        "rank": "sub",
+        "layer": "countries",
+        "parent": "conflict-zone",
+        "alias": "conflict-zone"
+      },
+      {
+        "id": "conflict-zone#4",
+        "kind": "region",
+        "conf": "ESTIMATED",
+        "rank": "sub",
+        "layer": "countries",
+        "parent": "conflict-zone",
+        "alias": "conflict-zone"
+      },
+      {
+        "id": "conflict-zone#5",
+        "kind": "region",
+        "conf": "ESTIMATED",
+        "rank": "sub",
+        "layer": "countries",
+        "parent": "conflict-zone",
+        "alias": "conflict-zone"
+      },
+      {
+        "id": "conflict-zone#6",
+        "kind": "region",
+        "conf": "ESTIMATED",
+        "rank": "sub",
+        "layer": "countries",
+        "parent": "conflict-zone",
+        "alias": "conflict-zone"
+      },
+      {
+        "id": "conflict-zone#7",
+        "kind": "region",
+        "conf": "ESTIMATED",
+        "rank": "sub",
+        "layer": "countries",
+        "parent": "conflict-zone",
+        "alias": "conflict-zone"
+      },
+      {
+        "id": "conflict-zone#8",
+        "kind": "region",
+        "conf": "ESTIMATED",
+        "rank": "sub",
+        "layer": "countries",
+        "parent": "conflict-zone",
+        "alias": "conflict-zone"
+      },
+      {
+        "id": "conflict-zone#9",
+        "kind": "region",
+        "conf": "ESTIMATED",
+        "rank": "sub",
+        "layer": "countries",
+        "parent": "conflict-zone",
+        "alias": "conflict-zone"
+      },
+      {
+        "id": "conflict-zone#10",
+        "kind": "region",
+        "conf": "ESTIMATED",
+        "rank": "sub",
+        "layer": "countries",
+        "parent": "conflict-zone",
+        "alias": "conflict-zone"
+      },
+      {
+        "id": "conflict-zone#11",
+        "kind": "region",
+        "conf": "ESTIMATED",
+        "rank": "sub",
+        "layer": "countries",
+        "parent": "conflict-zone",
+        "alias": "conflict-zone"
+      },
+      {
+        "id": "conflict-zone#12",
+        "kind": "region",
+        "conf": "ESTIMATED",
+        "rank": "sub",
+        "layer": "countries",
+        "parent": "conflict-zone",
+        "alias": "conflict-zone"
+      },
+      {
+        "id": "conflict-zone#13",
+        "kind": "region",
+        "conf": "ESTIMATED",
+        "rank": "sub",
+        "layer": "countries",
+        "parent": "conflict-zone",
+        "alias": "conflict-zone"
+      },
+      {
+        "id": "conflict-zone#14",
+        "kind": "region",
+        "conf": "ESTIMATED",
+        "rank": "sub",
+        "layer": "countries",
+        "parent": "conflict-zone",
+        "alias": "conflict-zone"
+      },
+      {
+        "id": "conflict-zone#15",
+        "kind": "region",
+        "conf": "ESTIMATED",
+        "rank": "sub",
+        "layer": "countries",
+        "parent": "conflict-zone",
+        "alias": "conflict-zone"
+      },
+      {
+        "id": "conflict-zone#16",
+        "kind": "region",
+        "conf": "ESTIMATED",
+        "rank": "sub",
+        "layer": "countries",
+        "parent": "conflict-zone",
+        "alias": "conflict-zone"
+      },
+      {
+        "id": "conflict-zone#17",
+        "kind": "region",
+        "conf": "ESTIMATED",
+        "rank": "sub",
+        "layer": "countries",
+        "parent": "conflict-zone",
+        "alias": "conflict-zone"
+      },
+      {
+        "id": "conflict-zone#18",
+        "kind": "region",
+        "conf": "ESTIMATED",
+        "rank": "sub",
+        "layer": "countries",
+        "parent": "conflict-zone",
+        "alias": "conflict-zone"
+      },
+      {
+        "id": "conflict-zone#19",
+        "kind": "region",
+        "conf": "ESTIMATED",
+        "rank": "sub",
+        "layer": "countries",
+        "parent": "conflict-zone",
+        "alias": "conflict-zone"
+      },
+      {
+        "id": "conflict-zone#20",
+        "kind": "region",
+        "conf": "ESTIMATED",
+        "rank": "sub",
+        "layer": "countries",
+        "parent": "conflict-zone",
+        "alias": "conflict-zone"
+      },
+      {
+        "id": "conflict-zone#21",
+        "kind": "region",
+        "conf": "ESTIMATED",
+        "rank": "sub",
+        "layer": "countries",
+        "parent": "conflict-zone",
+        "alias": "conflict-zone"
+      }
+    ],
+    "sha256": [
+      "97c1174a676c326e2802de875b9eacb069fc5d89fb72009be09528b591334254",
+      "7e02b7d1fe215fa597a01e234ce1a97526c0c6bd50d69678767ac0de47f4de49"
+    ]
+  },
+  "materials": {
+    "0": "deep sea",
+    "1": "shallow sea",
+    "2": "beach",
+    "3": "grass",
+    "4": "forest",
+    "5": "rock",
+    "6": "snow",
+    "7": "sand",
+    "8": "marsh",
+    "9": "lake",
+    "10": "river",
+    "11": "cliff",
+    "12": "rocky ground"
+  },
+  "lakes": {
+    "lake-cucuru": 0.05907,
+    "lake-demon-north": 0.1116,
+    "lake-millis-north": 0.06958,
+    "lake-millis-south": 0.05333,
+    "lake-begaritt-ring": 0.11725
+  },
+  "rivers": {
+    "river-millis-south-lake": [
+      0.05333,
+      0.05332,
+      0.05332,
+      0.05331,
+      0.0533,
+      0.05329,
+      0.05329,
+      0.05328,
+      0.05327,
+      0.05327,
+      0.05242,
+      0.05215,
+      0.05201,
+      0.0519,
+      0.05183,
+      0.0518,
+      0.05173,
+      0.05173,
+      0.05163,
+      0.05163,
+      0.05157,
+      0.05155,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05153,
+      0.05151,
+      0.05141,
+      0.05139,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05138,
+      0.05137,
+      0.05137,
+      0.05136,
+      0.05135,
+      0.05134,
+      0.05134,
+      0.05133,
+      0.05132,
+      0.05132,
+      0.05131,
+      0.0513,
+      0.0513,
+      0.05129,
+      0.05128,
+      0.05127,
+      0.05127,
+      0.05126,
+      0.05125,
+      0.05124,
+      0.05124,
+      0.05123,
+      0.05122,
+      0.05122,
+      0.05121,
+      0.0512,
+      0.0512,
+      0.05119,
+      0.05118,
+      0.05117,
+      0.05116,
+      0.05115,
+      0.05115,
+      0.05114,
+      0.05113,
+      0.05113,
+      0.05112,
+      0.05111,
+      0.0511,
+      0.0511,
+      0.05109,
+      0.05108,
+      0.05108,
+      0.05107,
+      0.05106,
+      0.05105,
+      0.05105,
+      0.05104,
+      0.05103,
+      0.05102,
+      0.05102,
+      0.05101,
+      0.051,
+      0.05099,
+      0.05099,
+      0.05098,
+      0.05097,
+      0.05097,
+      0.05096,
+      0.05095,
+      0.05095,
+      0.05095,
+      0.05094,
+      0.05093,
+      0.05093,
+      0.05092,
+      0.05091,
+      0.0509,
+      0.0509,
+      0.05089,
+      0.05088,
+      0.05087,
+      0.05087,
+      0.05086,
+      0.05085,
+      0.05085,
+      0.05084,
+      0.05083,
+      0.05082,
+      0.05082,
+      0.05081,
+      0.0508,
+      0.0508,
+      0.05079,
+      0.05078,
+      0.05078,
+      0.05077,
+      0.05076,
+      0.05075,
+      0.05075,
+      0.05074,
+      0.05073,
+      0.05073,
+      0.05072,
+      0.05071,
+      0.05071,
+      0.0507,
+      0.05069,
+      0.05068,
+      0.05068,
+      0.05067,
+      0.05066,
+      0.05066,
+      0.05065,
+      0.05064,
+      0.05063,
+      0.05063,
+      0.05062,
+      0.05061,
+      0.05061,
+      0.0506,
+      0.05059,
+      0.05058,
+      0.05058,
+      0.05057,
+      0.05056,
+      0.05056,
+      0.05055,
+      0.05054,
+      0.05054,
+      0.05053,
+      0.05052,
+      0.05051,
+      0.0505,
+      0.0505
+    ],
+    "river-millis-capital": [
+      0.07211,
+      0.07186,
+      0.0718,
+      0.07165,
+      0.0715,
+      0.07135,
+      0.0712,
+      0.07105,
+      0.07089,
+      0.07074,
+      0.07059,
+      0.07044,
+      0.07029,
+      0.07013,
+      0.06998,
+      0.06983,
+      0.06967,
+      0.06952,
+      0.06937,
+      0.06922,
+      0.06906,
+      0.06891,
+      0.06876,
+      0.06861,
+      0.06846,
+      0.06831,
+      0.06816,
+      0.06801,
+      0.06785,
+      0.06764,
+      0.06733,
+      0.06733,
+      0.06659,
+      0.06655,
+      0.06655,
+      0.06591,
+      0.06585,
+      0.06579,
+      0.06519,
+      0.06499,
+      0.06483,
+      0.06483,
+      0.06483,
+      0.06483,
+      0.06483,
+      0.06482,
+      0.0647,
+      0.06454,
+      0.06439,
+      0.06424,
+      0.06409,
+      0.06393,
+      0.06378,
+      0.06363,
+      0.06348,
+      0.06332,
+      0.06315,
+      0.06298,
+      0.0628,
+      0.06263,
+      0.06247,
+      0.06232,
+      0.06216,
+      0.062,
+      0.06183,
+      0.06167,
+      0.06151,
+      0.06136,
+      0.06121,
+      0.06105,
+      0.06088,
+      0.06073,
+      0.06057,
+      0.06042,
+      0.06028,
+      0.06015,
+      0.06,
+      0.05984,
+      0.05969,
+      0.05953,
+      0.05937,
+      0.05922,
+      0.05907,
+      0.05891,
+      0.05874,
+      0.05858,
+      0.05842,
+      0.05827,
+      0.05812,
+      0.05796,
+      0.05781,
+      0.05766,
+      0.0575,
+      0.05732,
+      0.05715,
+      0.05699,
+      0.05683,
+      0.05668,
+      0.05652,
+      0.05637,
+      0.05621,
+      0.05606,
+      0.0559,
+      0.05575,
+      0.05559,
+      0.05544,
+      0.05529,
+      0.05513,
+      0.05498,
+      0.05483,
+      0.05434,
+      0.05416,
+      0.05349,
+      0.05349,
+      0.0531,
+      0.05297,
+      0.05285,
+      0.0528,
+      0.05268,
+      0.05261,
+      0.05258,
+      0.05246,
+      0.05241,
+      0.05238,
+      0.0523,
+      0.05221,
+      0.05215,
+      0.05202,
+      0.05187,
+      0.05172,
+      0.05157,
+      0.05142,
+      0.05126,
+      0.05111,
+      0.05096,
+      0.05071,
+      0.0505,
+      0.0505
+    ],
+    "river-millis-link": [
+      0.06506,
+      0.06506,
+      0.06506,
+      0.06506,
+      0.06506,
+      0.06506,
+      0.06482,
+      0.06436,
+      0.06427,
+      0.06407,
+      0.06384,
+      0.06383,
+      0.06369,
+      0.06331,
+      0.06314,
+      0.06308,
+      0.06262,
+      0.06242,
+      0.06238,
+      0.06233,
+      0.06233,
+      0.06233,
+      0.06233,
+      0.06233,
+      0.06233,
+      0.06233,
+      0.06233,
+      0.06233,
+      0.06233,
+      0.06233,
+      0.06233,
+      0.06233,
+      0.06233,
+      0.06233,
+      0.06233,
+      0.06233,
+      0.06233,
+      0.06233,
+      0.06233,
+      0.06233,
+      0.06233,
+      0.06233,
+      0.06233,
+      0.06233,
+      0.06233,
+      0.06233,
+      0.06233,
+      0.06233,
+      0.06233,
+      0.06233,
+      0.06233,
+      0.06233,
+      0.0622,
+      0.06211,
+      0.06121,
+      0.06121,
+      0.06045,
+      0.05983,
+      0.05964,
+      0.05958,
+      0.05927,
+      0.05903,
+      0.05882,
+      0.05851,
+      0.05849,
+      0.05818,
+      0.05783,
+      0.05773,
+      0.05731,
+      0.05685,
+      0.05673,
+      0.05655,
+      0.05586,
+      0.05496,
+      0.05328,
+      0.05279,
+      0.05212,
+      0.05119,
+      0.05097,
+      0.05095,
+      0.05095,
+      0.05095
+    ]
+  },
+  "levels": [
+    {
+      "level": 0,
+      "px_per_cell": 64.0,
+      "tile_cells": 4.0,
+      "tiles_x": 11,
+      "tiles_y": 8,
+      "tiles": [
+        {
+          "x": 0,
+          "y": 0,
+          "h": "L0/00_00.h.png",
+          "i": "L0/00_00.i.png",
+          "sha256": [
+            "8c1d7449971b84bb2bab03778a02d69e32abe40d3f27c86328b8005738b291c1",
+            "edf5eae4e2f926667c143b0906220196b59fd3efb30c13ce23ad3522a2b28bc2"
+          ]
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "h": "L0/01_00.h.png",
+          "i": "L0/01_00.i.png",
+          "sha256": [
+            "dbec6df8097df12071be39170f1eb71fd8e03c3037e9f550923353031ca2edd7",
+            "8b8243c7911f7579f87de9686b8958a9ceb3f820c54b6d0fe6e53c421b080bb2"
+          ]
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "h": "L0/02_00.h.png",
+          "i": "L0/02_00.i.png",
+          "sha256": [
+            "3b3f25f41c2974504a70ebc175d18773dc803d66411bf3a31646d6129882feaa",
+            "b28dd8ede496078f330eb6a6cce5061a9f76adb81e13fc625be4d7a0cfc9be36"
+          ]
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "h": "L0/03_00.h.png",
+          "i": "L0/03_00.i.png",
+          "sha256": [
+            "7c98b5f81191f28a97f145e2d6e2c3b77a4c8e8bd6143500652339f208db279b",
+            "48b8df30da88feab0a588becd2ccbf22dbc02947559bb2f82da0e902e7ad726c"
+          ]
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "h": "L0/04_00.h.png",
+          "i": "L0/04_00.i.png",
+          "sha256": [
+            "3a8174164916b5b82992d0d63ef52c2110fe6e7aa869b2ce9ac8acbe1394803f",
+            "4e370176621674ab22484c5e23d57513bd4d988064990ff3ca38fe21ad2284ab"
+          ]
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "h": "L0/05_00.h.png",
+          "i": "L0/05_00.i.png",
+          "sha256": [
+            "52728e1c526064813a61c2d925350ee4d111007c7d4f596966befba72a4b4a1a",
+            "8751b386225a3f43458f326483cd47769f479fb2d5361365bea74e7922382e80"
+          ]
+        },
+        {
+          "x": 6,
+          "y": 0,
+          "h": "L0/06_00.h.png",
+          "i": "L0/06_00.i.png",
+          "sha256": [
+            "b2cb5abc01c6a4f8d0c672b7824d23ef8d9343b4e9cc71c25e2f12b07c17326b",
+            "18eeb63a3b4b8bbf89367862437cff208f7fcf47cfdcb463a52cd0214f76db1b"
+          ]
+        },
+        {
+          "x": 7,
+          "y": 0,
+          "h": "L0/07_00.h.png",
+          "i": "L0/07_00.i.png",
+          "sha256": [
+            "1be41b23aa87e77bfc582eca8050acd4ee42c5eb2076c6ffcaf88c26529c3fc1",
+            "f54feb4cd98bffb98af65d978bc582b7e38f6f287c92434c2eab44c2eb2f4a63"
+          ]
+        },
+        {
+          "x": 8,
+          "y": 0,
+          "h": "L0/08_00.h.png",
+          "i": "L0/08_00.i.png",
+          "sha256": [
+            "54e84bd6607257ae9151b35e61c8197fe2bfef3fc2d3d4f58208fa213d3b4ddc",
+            "aaaf2a77c75062c283c1a95ec318297041c0f22e898f2031dc04647265fb22be"
+          ]
+        },
+        {
+          "x": 9,
+          "y": 0,
+          "h": "L0/09_00.h.png",
+          "i": "L0/09_00.i.png",
+          "sha256": [
+            "345ec66118661650f5fbd5ab2b3e746bd4a5a0731bf714b4b2da854afbe27e2f",
+            "772965a88a658f620d02e09b8e68cd5611ed01db8cf7251ea9d2f8e6e6a5f042"
+          ]
+        },
+        {
+          "x": 10,
+          "y": 0,
+          "h": "L0/10_00.h.png",
+          "i": "L0/10_00.i.png",
+          "sha256": [
+            "13fb93f69c6a921e80ca4107e5cbd34cd0496996661bef8de23a0c1cf54608b3",
+            "2374a0dda153553f76c92f1824668c6be726eb327d4477f803395780efebb853"
+          ]
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "h": "L0/00_01.h.png",
+          "i": "L0/00_01.i.png",
+          "sha256": [
+            "e5dd4ffb7dc61684f254ee333f0c78dade1296c30172a54e30a516b61555de22",
+            "2d9acfe15a1a35664af8c48d86f9db389dadf97a3b1340cb0bebfd41caf09c3e"
+          ]
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "h": "L0/01_01.h.png",
+          "i": "L0/01_01.i.png",
+          "sha256": [
+            "13fc9e528faffcdf953174db374279d7310fabc5a5996af5df9149ee9cdda755",
+            "f58aa35b8061ae516197e4a87b3fde9c43a9229caf257e2a853176f1e33bf373"
+          ]
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "h": "L0/02_01.h.png",
+          "i": "L0/02_01.i.png",
+          "sha256": [
+            "9ad13f76aeec69a0f205bbcca6f79440519107b637bc0ad85a209b2af4920ff0",
+            "279a1e056cfd54eccde3122a057a3c33d402070e72529605e0ae7513cca443ae"
+          ]
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "h": "L0/03_01.h.png",
+          "i": "L0/03_01.i.png",
+          "sha256": [
+            "67a44f90419053cbaf340fb28592e1a8782996dbd7fc091e24fd13d15fa87a19",
+            "8c6b15d63cc0bf7f38c6a59ee87d186c96260b55e3938fb0663236fa89f66844"
+          ]
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "h": "L0/04_01.h.png",
+          "i": "L0/04_01.i.png",
+          "sha256": [
+            "bb86abef11b94779ec48f9e155063d75dbe4f604893cdb79cf4ab79d567c1725",
+            "28c9ba174f0bd5afca79fb0968c9201e7c9abd833cf5913e4e4d8c10d6782e55"
+          ]
+        },
+        {
+          "x": 5,
+          "y": 1,
+          "h": "L0/05_01.h.png",
+          "i": "L0/05_01.i.png",
+          "sha256": [
+            "c2b9e5c3c5ae4385c42a2051ad8efcdd7378422591ef103ef6d8bfec07f4044b",
+            "c534d336aaf7eba4358405de733ee8b386efd5fc8eb7363ca0851f532a61be8b"
+          ]
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "h": "L0/06_01.h.png",
+          "i": "L0/06_01.i.png",
+          "sha256": [
+            "e407023492ae4a210496760f55dca69a018b0c6298b440352e5968435a56f5f3",
+            "27a73e4b96fad925c7e1bbc57376bf3933eb45ef742c207df41e07f294dd4c7e"
+          ]
+        },
+        {
+          "x": 7,
+          "y": 1,
+          "h": "L0/07_01.h.png",
+          "i": "L0/07_01.i.png",
+          "sha256": [
+            "4cf8f445d42d899bbec38393ebb759c6d32bfb06d81358660e175d182730075d",
+            "46d56b4347e46227368b77d31768fb81fcd6f1ca8dcb072329d19e37bfd89ad0"
+          ]
+        },
+        {
+          "x": 8,
+          "y": 1,
+          "h": "L0/08_01.h.png",
+          "i": "L0/08_01.i.png",
+          "sha256": [
+            "12b8035aaa35a7f73d44c4844bceb7c0e2c78aef8df1acfabc4439b2e5696eaa",
+            "9b0c5b5ed506a9f14fb4126b4cf45b113fdec1d55c2d4d417a47dfcb2d039d77"
+          ]
+        },
+        {
+          "x": 9,
+          "y": 1,
+          "h": "L0/09_01.h.png",
+          "i": "L0/09_01.i.png",
+          "sha256": [
+            "7092419885d89e1181b85cb905d61ac500585bc49fed9f82c29f7ce14a08ae38",
+            "861048008b278ea502d8f8118c23f8b9f933cfeae1c749e5c6a1e78ba0e5a612"
+          ]
+        },
+        {
+          "x": 10,
+          "y": 1,
+          "h": "L0/10_01.h.png",
+          "i": "L0/10_01.i.png",
+          "sha256": [
+            "97755ebac028f6e5c73037dc469bb6e868266ec2293ffacfafbd57da0d841bc8",
+            "0fbd53805cefba7846e48fc566001b1900f2ef954b48de2d0f6a8d0bb6992560"
+          ]
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "h": "L0/00_02.h.png",
+          "i": "L0/00_02.i.png",
+          "sha256": [
+            "86627e1c1169deaab13e02c113a34f3e9dbb1c432b8e67f841eb8740023a6610",
+            "c84c0fbb7da466e12a5beb2d4fb983abf2c6289c8659154408ac7f39b4724313"
+          ]
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "h": "L0/01_02.h.png",
+          "i": "L0/01_02.i.png",
+          "sha256": [
+            "b23fa163acf9c972bf11e0e802cc06021aee03a980e0c80bada603e5c5fda3b2",
+            "6c5f2759715b3356825e8a476d4e87c02ffb2ba439d8c3a788d10595b477b28e"
+          ]
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "h": "L0/02_02.h.png",
+          "i": "L0/02_02.i.png",
+          "sha256": [
+            "0ae488a326088f78127d57fb619218b957d4e3b93579c3bd152beb8042969cce",
+            "b5b886c68b1bc5c0263ac4ccf4a483e8f9d9fbe67179fb52953280a5a8d81975"
+          ]
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "h": "L0/03_02.h.png",
+          "i": "L0/03_02.i.png",
+          "sha256": [
+            "cc5261b29bf17613194b0a3e82e3dbe357039e9a9be879af487ee616c96a3d28",
+            "307cc3c2f7ef11708574b19b1daf37ccf3cb2f5c9b7c17fc1ec1ed3a9dda6093"
+          ]
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "h": "L0/04_02.h.png",
+          "i": "L0/04_02.i.png",
+          "sha256": [
+            "ad2cfb50c8ee67fde298709850c51708679b4aa276ace02507d05c0cc245ec15",
+            "a2f306e9ec22229377d86e6432b32ea89f28652d46751a8e3b170b5e9ae15c40"
+          ]
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "h": "L0/05_02.h.png",
+          "i": "L0/05_02.i.png",
+          "sha256": [
+            "82a362ff56208c5f101ed9e955d053ed18a6667e5714c02e563c69b411c547b9",
+            "69e4feae14ad35fe241af3aa47d2d73cecc9c8790a319ed86b13572ffaf73d4c"
+          ]
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "h": "L0/06_02.h.png",
+          "i": "L0/06_02.i.png",
+          "sha256": [
+            "dab4458c6043859d82ed88961f9e30cc57938c791cf0085b5dc669fcbc5b3063",
+            "0b36d2914ac43aeb018fd58111936ecad16bbaa393c02399ab1925f2f81dcc51"
+          ]
+        },
+        {
+          "x": 7,
+          "y": 2,
+          "h": "L0/07_02.h.png",
+          "i": "L0/07_02.i.png",
+          "sha256": [
+            "fea4d5a4ef4f8045ad90c858e856c48025aebe63dbdc33c35cb56201ef143c77",
+            "0b36d2914ac43aeb018fd58111936ecad16bbaa393c02399ab1925f2f81dcc51"
+          ]
+        },
+        {
+          "x": 8,
+          "y": 2,
+          "h": "L0/08_02.h.png",
+          "i": "L0/08_02.i.png",
+          "sha256": [
+            "4ee747191f2abcd35cd2674c40b724c1f2883b7d2c5cf859ea2b8206b8b35a5b",
+            "bc06e1e29d2f1b37b5603d64ba503760f6f523fef88dfe2a5c36bea0c1e46ce6"
+          ]
+        },
+        {
+          "x": 9,
+          "y": 2,
+          "h": "L0/09_02.h.png",
+          "i": "L0/09_02.i.png",
+          "sha256": [
+            "73e8735dfbad12d8fca58706de5909fa1158c9901696b7ac17750ef19cac8765",
+            "c88cf9b4e64e5e04b04d948d76afd8fdb134ed37b3dd2e9bd75437dcddd9ffec"
+          ]
+        },
+        {
+          "x": 10,
+          "y": 2,
+          "h": "L0/10_02.h.png",
+          "i": "L0/10_02.i.png",
+          "sha256": [
+            "b2e8117dc8696016c21f79e32ce47a3659d8d27e58389ff1b6eef5a3ece662e6",
+            "0ee956dbb42069c2b7197058e28e55bd085d6bda4cda47ecc8c4108d46bdceb1"
+          ]
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "h": "L0/00_03.h.png",
+          "i": "L0/00_03.i.png",
+          "sha256": [
+            "26080a0917d30cc4c50602a3c792a6b71030710e0ce2a99d5a2d67f9a275225f",
+            "0b36d2914ac43aeb018fd58111936ecad16bbaa393c02399ab1925f2f81dcc51"
+          ]
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "h": "L0/01_03.h.png",
+          "i": "L0/01_03.i.png",
+          "sha256": [
+            "7f42cbf6850798f3587c0963c0c2cc560aa21e0826033a7f7660e42699753665",
+            "f81a6810cf476bf494171e45941fd8766dccdeacb7e99a57187b4577503224d8"
+          ]
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "h": "L0/02_03.h.png",
+          "i": "L0/02_03.i.png",
+          "sha256": [
+            "c74eb2fd9cab0f8c92636ea19e34f26010fb9e4ae9c4e602a571153283d73b98",
+            "efd0f7f322ee4c3b9d9d3d2ab9fe3f25ce7eb94e9f79eefe24b8fbce5928d9cf"
+          ]
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "h": "L0/03_03.h.png",
+          "i": "L0/03_03.i.png",
+          "sha256": [
+            "7891a04110fd3d9803c94a23b3f47d2cec2d4ddaa2cc1c7c850f94e4f672bb10",
+            "ac7b19ea0609275455d18815700a96df6dd36aa5a4c30c971e73b1c0fb6101e7"
+          ]
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "h": "L0/04_03.h.png",
+          "i": "L0/04_03.i.png",
+          "sha256": [
+            "67b30a267af96012be3303920bc9d5ef1661005fb929f053ac065f2f47ee08d9",
+            "f712fdf41bf91a7c3700072f200af4c32add92a8f81ce37be2a73262ae4c9ea1"
+          ]
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "h": "L0/05_03.h.png",
+          "i": "L0/05_03.i.png",
+          "sha256": [
+            "1ce6f5eef72408420e6897dab934fb185ea4f977fa357fa3ea01316016fe605f",
+            "0b36d2914ac43aeb018fd58111936ecad16bbaa393c02399ab1925f2f81dcc51"
+          ]
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "h": "L0/06_03.h.png",
+          "i": "L0/06_03.i.png",
+          "sha256": [
+            "41daeff2bc492fbdb41818968da57a4f23be91ce2440b10782da39329966b754",
+            "0b36d2914ac43aeb018fd58111936ecad16bbaa393c02399ab1925f2f81dcc51"
+          ]
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "h": "L0/07_03.h.png",
+          "i": "L0/07_03.i.png",
+          "sha256": [
+            "633d58568e54b5218b995642272c690df4441dc94adc3a593debb392b0aee3ab",
+            "0b36d2914ac43aeb018fd58111936ecad16bbaa393c02399ab1925f2f81dcc51"
+          ]
+        },
+        {
+          "x": 8,
+          "y": 3,
+          "h": "L0/08_03.h.png",
+          "i": "L0/08_03.i.png",
+          "sha256": [
+            "7401a38716a6453c5002cc90277956d1cc7a0f519fc619ba6ece7c80337ead1a",
+            "a17baae4dc675900d70d40db4cd9239e2f48316e7acd08b37aa0d894dd92352b"
+          ]
+        },
+        {
+          "x": 9,
+          "y": 3,
+          "h": "L0/09_03.h.png",
+          "i": "L0/09_03.i.png",
+          "sha256": [
+            "343ac30bcc092993f7de0adefbef8f21bcce0915618281bf31846a2d60964ef7",
+            "8443df47878749bdfc2930ffd0bd26b86f922a938c1c1152667a632a968d4baf"
+          ]
+        },
+        {
+          "x": 10,
+          "y": 3,
+          "h": "L0/10_03.h.png",
+          "i": "L0/10_03.i.png",
+          "sha256": [
+            "1015de22a4c9a2ce5a8aefad9de106a59ed5c6f09cda051a4157fa58f1a1d750",
+            "677e368a1d1e80cf0951cbaa34b09feaf38f4ddc8cc9bf1a4a4fa038c5135009"
+          ]
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "h": "L0/00_04.h.png",
+          "i": "L0/00_04.i.png",
+          "sha256": [
+            "e33c85f3771acb7be2d9b2124ec4b06f6baf998a5ab0b39371bae8f836f3f55e",
+            "11094827a86ccf6e2e026bfe1ee649c0c082b042b55d7cc67fbe5365dcaa0f63"
+          ]
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "h": "L0/01_04.h.png",
+          "i": "L0/01_04.i.png",
+          "sha256": [
+            "7792282c4627fdde095f175e0263068407ba2c09d83f6722bce1e8d97c52a75f",
+            "2adaebf75e7b11b1a8a074d2d0dfe8bd01f6c2bff0cfb5feca76a36fd8067669"
+          ]
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "h": "L0/02_04.h.png",
+          "i": "L0/02_04.i.png",
+          "sha256": [
+            "08f80b4c04a8929558e21fdb5fa2a24aa79b7ed3d7a7364424304447f8f006f7",
+            "90de12bdcc3e78f691a7affd11503534a6e4d1a657d071027e042285fffdaabd"
+          ]
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "h": "L0/03_04.h.png",
+          "i": "L0/03_04.i.png",
+          "sha256": [
+            "be2f60b6e21217ae994683ce6e52320c290d9a2092061fd4f42f6c916010dba2",
+            "089c284dfe2d04c7d4a5f89a10f9b3ce2d551c5f27de79db1dfdb022532e2d07"
+          ]
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "h": "L0/04_04.h.png",
+          "i": "L0/04_04.i.png",
+          "sha256": [
+            "e89f560b143cd992cc68c0a903959c3feaba0ee459638b1a7d849318124f8f1a",
+            "312fd434b5a458bce22550d4c572b7ec527361082352c5ae94835a57a724181e"
+          ]
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "h": "L0/05_04.h.png",
+          "i": "L0/05_04.i.png",
+          "sha256": [
+            "e4a1d2b45b5b0a4e9ad80b855edc378281b90b1536ba37796dd2953ede08cd14",
+            "0b36d2914ac43aeb018fd58111936ecad16bbaa393c02399ab1925f2f81dcc51"
+          ]
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "h": "L0/06_04.h.png",
+          "i": "L0/06_04.i.png",
+          "sha256": [
+            "0a1378c1bcff535de90941298c9416ac308c17f4dacb5ea6c7375186613e0c76",
+            "0b36d2914ac43aeb018fd58111936ecad16bbaa393c02399ab1925f2f81dcc51"
+          ]
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "h": "L0/07_04.h.png",
+          "i": "L0/07_04.i.png",
+          "sha256": [
+            "e309bd1ae9d06904a94287dbee22a916e573e17ef014f910bccebbeaff681f35",
+            "0b36d2914ac43aeb018fd58111936ecad16bbaa393c02399ab1925f2f81dcc51"
+          ]
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "h": "L0/08_04.h.png",
+          "i": "L0/08_04.i.png",
+          "sha256": [
+            "9ae06aea106f59af2826721b5d7379677e8a00991bc85c6da4e263d3905f095a",
+            "d227a25e5a38153c86c7819b905a7c6182170525480e8a2c1de8ab7af1db7f37"
+          ]
+        },
+        {
+          "x": 9,
+          "y": 4,
+          "h": "L0/09_04.h.png",
+          "i": "L0/09_04.i.png",
+          "sha256": [
+            "e952b3275fedf5ca021aa97a5b75c925b2351eac001a3c49880b7cffb2fcbe93",
+            "0ea9a534798753c0680d7912c2eaf72220ead007fe94c7f83a5297a72ef5a51e"
+          ]
+        },
+        {
+          "x": 10,
+          "y": 4,
+          "h": "L0/10_04.h.png",
+          "i": "L0/10_04.i.png",
+          "sha256": [
+            "1b303ba8b4d8600806bd903561f604bebbcf261f852769bfc208a05bdb6dcbfc",
+            "16b8664ac73c7636957a86dc0f1bb5cd39f3c6d3267e600f1f64f39d3d5b3ab4"
+          ]
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "h": "L0/00_05.h.png",
+          "i": "L0/00_05.i.png",
+          "sha256": [
+            "2f15a6999e665ff4d76d6de23cbad62b44824c0cc532045ae41903d69bf3b7c7",
+            "81fd229ac62f24659d8038ce3e901a1c2db1aad6b6fe0356281659434b92d3ba"
+          ]
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "h": "L0/01_05.h.png",
+          "i": "L0/01_05.i.png",
+          "sha256": [
+            "bf93b5c74abb4ea2d1fac7e6be0bc5b1cd2e799913d9b776d55f97cfbf081164",
+            "fac835f406fe9066d67c16e074faa3148ded403e182c700c490c2ec6c887089a"
+          ]
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "h": "L0/02_05.h.png",
+          "i": "L0/02_05.i.png",
+          "sha256": [
+            "b78669e681463169d3658073b04275764a539d2532784eb76df68cf7c530add8",
+            "5f0799b8f54eb091882e41baf2e2547ecd0f0ae8fc55360869025c21d10faaee"
+          ]
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "h": "L0/03_05.h.png",
+          "i": "L0/03_05.i.png",
+          "sha256": [
+            "0c31778f454ff49ebafb8ebd4405e25a45b4e1fa67e658acc6f1ae5d57b5fbe9",
+            "3e16542e796b0bedcc9306cb7aefb3b4badb070e3cbb6586b6fcb24fec2a50d9"
+          ]
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "h": "L0/04_05.h.png",
+          "i": "L0/04_05.i.png",
+          "sha256": [
+            "cbdce38cc4a678a73734859dda0fe25749c6ec33a79f58467bd96640b574c207",
+            "da62ba406121a4e6af1fe5103bcb4b260d191ea61a7ab1af7a295f00af4c2caf"
+          ]
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "h": "L0/05_05.h.png",
+          "i": "L0/05_05.i.png",
+          "sha256": [
+            "f283184b9cd593fddce0e1836a41eca52f2d1d9abbf906215cae96b923e43157",
+            "e57b14e8a9bc506e722c67785ca92d9c6858e67c9ff57bda96dcfb2ae41f0c42"
+          ]
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "h": "L0/06_05.h.png",
+          "i": "L0/06_05.i.png",
+          "sha256": [
+            "2f0225f8ddefc5be1597ba7b54e9adfd99127f1d3f66a2f8c3cf6c64ae463174",
+            "dcd069531ccaca9ca42f7090dc882bbd2e1956f2a631381486a1824b44f7ed90"
+          ]
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "h": "L0/07_05.h.png",
+          "i": "L0/07_05.i.png",
+          "sha256": [
+            "c3462f72e474bb70a5e3a14486918107fe2ecae497e809e3d0be9c193ec7f3ff",
+            "afe80629136a357d9cd3bef6cd8b25118f6b28aaec2f3fb16dbbf46aca68a03d"
+          ]
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "h": "L0/08_05.h.png",
+          "i": "L0/08_05.i.png",
+          "sha256": [
+            "bcac630c6ea586fecf1e0f57100142fc8d4fed9f767fd2e06aeb054e4fa1ac27",
+            "9b4ed0bb2f1c6ccc4e4a84824e8d4fdfe1fe3e49e7fa4c67f27a3ef9976b6f6a"
+          ]
+        },
+        {
+          "x": 9,
+          "y": 5,
+          "h": "L0/09_05.h.png",
+          "i": "L0/09_05.i.png",
+          "sha256": [
+            "4655374bd7a90f123b2c8b9b1c422b17dca2ff834dda538ebb32310c487d86af",
+            "7ca107530bd4c9c9e265b790e4abc53a545af71cfb19e4113878f60663f31cb4"
+          ]
+        },
+        {
+          "x": 10,
+          "y": 5,
+          "h": "L0/10_05.h.png",
+          "i": "L0/10_05.i.png",
+          "sha256": [
+            "b501fd8ae290983c2e67788e99980c7c264ba3ada64d73c7525b00ca012d1888",
+            "e073609a3c9e3293cfa4a6d1d18e1acbf80aae2e9d202f1a1ec43c940866f82d"
+          ]
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "h": "L0/00_06.h.png",
+          "i": "L0/00_06.i.png",
+          "sha256": [
+            "a7f8b748abdae202aee63ad2ff196a0e469b4c689987885ba4693f8a429e4a00",
+            "29ad1978b6e40536fede7968da37e76b73b3975b637f51c90297773e87099e3d"
+          ]
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "h": "L0/01_06.h.png",
+          "i": "L0/01_06.i.png",
+          "sha256": [
+            "e13a8a1dbfe065ea55cd2b323d2538a4ea229485b958773ebcf8e36a540d37bc",
+            "029b09f6c5f90c5b1bc1f5886319e6580ab246a5e6f20ec9db81f4c704c18520"
+          ]
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "h": "L0/02_06.h.png",
+          "i": "L0/02_06.i.png",
+          "sha256": [
+            "acea22ada401082af28d02dc731eda1036ef0b4a7351fadb2ba003c6cf52cc77",
+            "ef6fd53bece0721859a800822ca82751f90a0615ef27ce5911e969b0d50e3244"
+          ]
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "h": "L0/03_06.h.png",
+          "i": "L0/03_06.i.png",
+          "sha256": [
+            "2bc2a770849d3266543fe7c67bd3b450b2055b8c623d797c2f6f3523420041a5",
+            "1c90627f5ede83f6176978229c0e583cdeb41b953c9c05a5adcc2f6d80fd719e"
+          ]
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "h": "L0/04_06.h.png",
+          "i": "L0/04_06.i.png",
+          "sha256": [
+            "11c48b67a420efbfc9dd5390410e7c402ab366332d4fd5eccc5a1407dbcdd58c",
+            "e01444a2eab2c97afeb4df1ddd13f9ca80b50b72cc5db25c6d73a2750dddeae0"
+          ]
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "h": "L0/05_06.h.png",
+          "i": "L0/05_06.i.png",
+          "sha256": [
+            "dfd43f502d545595c67beb8c9cd7f826ff6cb0528fdf4b740056ba9b8819ed83",
+            "541b7ff0dbcd57956accfa0c66b8b5f38a7460c87a39dced0909854680ecb2e3"
+          ]
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "h": "L0/06_06.h.png",
+          "i": "L0/06_06.i.png",
+          "sha256": [
+            "00a91f597b8dc0432c6f397c48ab18823c586647d8c49494913434d73263729f",
+            "89d439174268be127b4e50b2eec87704d9b61599cd21a24faa645a7c5656b041"
+          ]
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "h": "L0/07_06.h.png",
+          "i": "L0/07_06.i.png",
+          "sha256": [
+            "9d429eb722c8e9d3897e25bed92d09c9bffcc0fc86c3a3190b3428b7f848a443",
+            "1e8fc9ac473d85fd42343f8b30ec535e23a1fa2c4ab08852072ccbc465f1952b"
+          ]
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "h": "L0/08_06.h.png",
+          "i": "L0/08_06.i.png",
+          "sha256": [
+            "911d6a16e255e3caa950f715ef1de2be339c88b31858085670302bb058a83ac7",
+            "3af4fd72ef73f4992c3ea2b3d33d6c88b5b450f19ec6e6a7c14e925bb67de02c"
+          ]
+        },
+        {
+          "x": 9,
+          "y": 6,
+          "h": "L0/09_06.h.png",
+          "i": "L0/09_06.i.png",
+          "sha256": [
+            "2c6ed7d9d9bbd14838826a9c0db6b316c151760e35325d33d3cc1f8b7f4aafb0",
+            "8e25c9d44279e6f4390c420d3772830799b4a92af7f2f31057f98378cf40faed"
+          ]
+        },
+        {
+          "x": 10,
+          "y": 6,
+          "h": "L0/10_06.h.png",
+          "i": "L0/10_06.i.png",
+          "sha256": [
+            "aa569e7f083433548b07bb6896b8244d8cd4efaa4b3284c7ab58be35fec72120",
+            "f28f5971c613b6eaa209b6967f2d1d764279386a865e6e9ab8b9293be22b5252"
+          ]
+        },
+        {
+          "x": 0,
+          "y": 7,
+          "h": "L0/00_07.h.png",
+          "i": "L0/00_07.i.png",
+          "sha256": [
+            "c2125194e91c6377022cb0f75b9ec77ea7d55c3ac823d1d95a53d8bb0ffe4143",
+            "7db8f1b8cb64a41a0b6cffbd58b49b37090661fc1adb252dd6793e5668781d08"
+          ]
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "h": "L0/01_07.h.png",
+          "i": "L0/01_07.i.png",
+          "sha256": [
+            "7ee611cf5dfcca183d44f371cbb3fc268684faa99797b876bb8fc5c61df9304c",
+            "274456deade5e352cc88e86d318b714698853b0a33fa798dca9cd08c7d8ecb88"
+          ]
+        },
+        {
+          "x": 2,
+          "y": 7,
+          "h": "L0/02_07.h.png",
+          "i": "L0/02_07.i.png",
+          "sha256": [
+            "2ced1754c5f5007a04afd63a74433e36591b335cbef3d22780ca2c3e2fd5faaf",
+            "6f1256cd73538931c0357a14306962f5f8650eae21c93ec7494410840c067267"
+          ]
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "h": "L0/03_07.h.png",
+          "i": "L0/03_07.i.png",
+          "sha256": [
+            "bb604e0c5d9dd98b6bb4a408632b46ebb9a5b6bf4f2920e008608701f42c11fa",
+            "66e02f086aaa0c06eb1824efd443334c056d724686c953ccae7c7944d7a6f65c"
+          ]
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "h": "L0/04_07.h.png",
+          "i": "L0/04_07.i.png",
+          "sha256": [
+            "e33f95de1881c3e13041cbeb0ef7f35a79dfbf71e05d6b0908ad57b0cd28ea0d",
+            "4045848706e09bb65c36854d91fc1574295da7f2fcfc90488d14bd2b3555c9e5"
+          ]
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "h": "L0/05_07.h.png",
+          "i": "L0/05_07.i.png",
+          "sha256": [
+            "3162ef93899fbd4760241ae792e42898c08f57f78b2af3211357531836d7c727",
+            "0b36d2914ac43aeb018fd58111936ecad16bbaa393c02399ab1925f2f81dcc51"
+          ]
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "h": "L0/06_07.h.png",
+          "i": "L0/06_07.i.png",
+          "sha256": [
+            "010672403712b4977537b7de943b5c27c4d45340cf5eb85793275c2635859547",
+            "0b36d2914ac43aeb018fd58111936ecad16bbaa393c02399ab1925f2f81dcc51"
+          ]
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "h": "L0/07_07.h.png",
+          "i": "L0/07_07.i.png",
+          "sha256": [
+            "7244c931c41f1641cef8bcfd212acf1428bd40661e5eb932e9b2a88cbc20f8ca",
+            "0b36d2914ac43aeb018fd58111936ecad16bbaa393c02399ab1925f2f81dcc51"
+          ]
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "h": "L0/08_07.h.png",
+          "i": "L0/08_07.i.png",
+          "sha256": [
+            "dc14a9adc59362ead5d5c5de1249743e2f08d5d859975a9544c73ae5b8470dae",
+            "0b36d2914ac43aeb018fd58111936ecad16bbaa393c02399ab1925f2f81dcc51"
+          ]
+        },
+        {
+          "x": 9,
+          "y": 7,
+          "h": "L0/09_07.h.png",
+          "i": "L0/09_07.i.png",
+          "sha256": [
+            "902d595654ca233b51e192f17b4d09f1272da85d8314fb62fdf9e0eb0967ca46",
+            "0b36d2914ac43aeb018fd58111936ecad16bbaa393c02399ab1925f2f81dcc51"
+          ]
+        },
+        {
+          "x": 10,
+          "y": 7,
+          "h": "L0/10_07.h.png",
+          "i": "L0/10_07.i.png",
+          "sha256": [
+            "cb18c6c06e223553e532920d75dfd29e9f9c262d8c50ef8fb18ac57aa85ab947",
+            "0b36d2914ac43aeb018fd58111936ecad16bbaa393c02399ab1925f2f81dcc51"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "px_per_cell": 32.0,
+      "tile_cells": 8.0,
+      "tiles_x": 6,
+      "tiles_y": 4,
+      "tiles": [
+        {
+          "x": 0,
+          "y": 0,
+          "h": "L1/00_00.h.png",
+          "i": "L1/00_00.i.png",
+          "sha256": [
+            "56def0207307d6c2ebe680d613a558dc736928f5598f975e7d43b27aa510d854",
+            "958769f957875e870ce20b5e45230d62edeee3e7901e7ad809b35e8fcf0f1c86"
+          ]
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "h": "L1/01_00.h.png",
+          "i": "L1/01_00.i.png",
+          "sha256": [
+            "304dcd58600f853a756f3da1d193540bc5aa56df039047fcf0860d2d9046f7d0",
+            "114953c9029efce04c4949f0062a6d9f75c9e79b660b684cd6a51b20e2847503"
+          ]
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "h": "L1/02_00.h.png",
+          "i": "L1/02_00.i.png",
+          "sha256": [
+            "2e83d39f41cf273130a3fe717cb037962ef9855b732bc4bd93806e3b623aa90c",
+            "59ab8e4628ddcac436d9b74c5073bfdc2ad9c196dee78507d9838746402f68f7"
+          ]
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "h": "L1/03_00.h.png",
+          "i": "L1/03_00.i.png",
+          "sha256": [
+            "76ea7bd1f4ee777d91b77d5f28b7b32c9975162d1b05d17abbf46d08ff0095a0",
+            "ad70d17582e988e9590820c76fb17e4f1a8bacd2f2d579c5f8f658cb9de88b06"
+          ]
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "h": "L1/04_00.h.png",
+          "i": "L1/04_00.i.png",
+          "sha256": [
+            "c40e1323d3da6a5ce3e9dcbfee92451fafb257612d7dba95d2f4a11f5092eb13",
+            "a21404430dec712f4004268580c2360afa4c13014eeb8c05ec4d6405665a61f1"
+          ]
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "h": "L1/05_00.h.png",
+          "i": "L1/05_00.i.png",
+          "sha256": [
+            "ad20d46ef6f7f8e13234532e19c7ea5afd1a5d88b82ffb28750d9e7b652c80a9",
+            "58c307901b9dedc9f4793dd5c1de9302b1da30b0ca09c46dc47dfe1b99c1df38"
+          ]
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "h": "L1/00_01.h.png",
+          "i": "L1/00_01.i.png",
+          "sha256": [
+            "b64323c6051bb01a0066f4299212a61f6789e99fbc9a75b9f65bac2af4d29a2b",
+            "1b1af68a33e61aa48e98a6eab5f8a7c5fc84dd211155e364335fc50994080302"
+          ]
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "h": "L1/01_01.h.png",
+          "i": "L1/01_01.i.png",
+          "sha256": [
+            "9b6c945ddace668bb4f9c9acd5b2de7a1254f7c44169e61626f09981bf3a093e",
+            "9dabfd804a9d7739bbcc61797bb7fb804e0f6d6832646eca1e31d19eac94f79e"
+          ]
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "h": "L1/02_01.h.png",
+          "i": "L1/02_01.i.png",
+          "sha256": [
+            "f5992276514afc035bd2385b0e1d9c7f5ceb2897a48e5bd3f147560f3f7df133",
+            "57cf8235e1a8ed89f28b1aba9721787d160bad402b777b0236959fdb767952c5"
+          ]
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "h": "L1/03_01.h.png",
+          "i": "L1/03_01.i.png",
+          "sha256": [
+            "7d307b53c54fecfa40f24c8a32d1e7483446486899a61a3e647805ed8d349849",
+            "0b36d2914ac43aeb018fd58111936ecad16bbaa393c02399ab1925f2f81dcc51"
+          ]
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "h": "L1/04_01.h.png",
+          "i": "L1/04_01.i.png",
+          "sha256": [
+            "5bcc31d8885a09cdc4e38e9976da67c8c15f75085eb243bae89180a4a98b9e13",
+            "d71a13220a4f8d35e37eee706bfac424f8ab6e7c40c3e177e1e3da62a3c8f4a6"
+          ]
+        },
+        {
+          "x": 5,
+          "y": 1,
+          "h": "L1/05_01.h.png",
+          "i": "L1/05_01.i.png",
+          "sha256": [
+            "01e5763891fc19c45cf489341114fbcadff5ef3b2fe5295641617c09373363cc",
+            "2b35fa228b3077d4c8e7415487c4fed4c3ae3730f4f9a7e736f764c12c0e405e"
+          ]
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "h": "L1/00_02.h.png",
+          "i": "L1/00_02.i.png",
+          "sha256": [
+            "6884520ccf0f9c9d985322f9cd73af8c206581e5b2387064361e79a96e5e452a",
+            "f792911bd254491b48f7d71782f40fccaf9cae62e0d92f9d021689e69e343795"
+          ]
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "h": "L1/01_02.h.png",
+          "i": "L1/01_02.i.png",
+          "sha256": [
+            "69062ac6a55f54af064948787cc15ff77d3833316fc83f32d672c77f07a7fdf5",
+            "178dde9e51984ff456d6b36bebe9af303cd2c463662efb948700a70f05fe6fe6"
+          ]
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "h": "L1/02_02.h.png",
+          "i": "L1/02_02.i.png",
+          "sha256": [
+            "c6d86dd85f3b1cbbc179b55c1faef577593dd8016f3e5a704431b9aabe4d4989",
+            "1c32e163ceb92eb727ffc73674571d97c93d7a4a51b060e1873bbb2e21021903"
+          ]
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "h": "L1/03_02.h.png",
+          "i": "L1/03_02.i.png",
+          "sha256": [
+            "30c77846db95c1ba8631a3fb7b5dc378359b678e8111a455de1a24e31b614a4a",
+            "6256aa04e4c5863dcbd06cc01732d1abea6985c07078d07b5fca757f699982db"
+          ]
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "h": "L1/04_02.h.png",
+          "i": "L1/04_02.i.png",
+          "sha256": [
+            "8d94b8d518ed20e9336f7efb1e4b8cfd60b2ffa82d3c4b5a8b5872678bd7b081",
+            "2c80ed06c63a25731fc90e37a54039917c5bf59394b83ac69de3d332bb25334b"
+          ]
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "h": "L1/05_02.h.png",
+          "i": "L1/05_02.i.png",
+          "sha256": [
+            "15eeff901db77a49b708734c789eea4639ac6e13ad586d70836eb78982e61c08",
+            "272dcef9f689b97aff36c35a535ee251c1e1283932ba2b175c7aacb6d68096d4"
+          ]
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "h": "L1/00_03.h.png",
+          "i": "L1/00_03.i.png",
+          "sha256": [
+            "8b4317161a06d87eee1b3eb8a5808e8292e21ce60d0317dd1f9e3c5ebc2ae055",
+            "2d43064f5b0b2db8b07cc89f2ca7bd1a5df0beab5feb3215b52f059df2d0e3e8"
+          ]
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "h": "L1/01_03.h.png",
+          "i": "L1/01_03.i.png",
+          "sha256": [
+            "cdc94509541c459796fd2a7f16a3fed8f31416c2619128502b11a9f457c3cb0d",
+            "fc844b2dcdd96144115475c354e6c37cd3b88942f0d23b82f09607b1a3a07cec"
+          ]
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "h": "L1/02_03.h.png",
+          "i": "L1/02_03.i.png",
+          "sha256": [
+            "507aad82766849920c50fcb0d54fc2adbed1805d77f5b6078eaf17a368d8ca79",
+            "05f9e5f8257ee2da96a0e91aef84993f314b66933d61182182131e2f4463eb45"
+          ]
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "h": "L1/03_03.h.png",
+          "i": "L1/03_03.i.png",
+          "sha256": [
+            "5119cf0501788147dfd062626f4f2a7f648b932b7aa73d89c506f2b377b21934",
+            "c8fd077476fd8cf159ae6fc4d0f9173001a1becb615773b8375f9932a4d5d600"
+          ]
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "h": "L1/04_03.h.png",
+          "i": "L1/04_03.i.png",
+          "sha256": [
+            "4d9056ee0f175159cdaf020ecbc467ca6f91ec36077724b13ae1571317feac76",
+            "1b748f030b2ce8524188bbd004e0118685f126197c82cc9cf79da26fabc878a0"
+          ]
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "h": "L1/05_03.h.png",
+          "i": "L1/05_03.i.png",
+          "sha256": [
+            "8b23430d4dfcea623dd869dd5c0b7a44a6389cf0ccc9d5a1451b79e5543bb888",
+            "019bdfc4823546ebd459c89f9c48f8d1796f13163630d4448ba4e524c8f28b2c"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "px_per_cell": 16.0,
+      "tile_cells": 16.0,
+      "tiles_x": 3,
+      "tiles_y": 2,
+      "tiles": [
+        {
+          "x": 0,
+          "y": 0,
+          "h": "L2/00_00.h.png",
+          "i": "L2/00_00.i.png",
+          "sha256": [
+            "4600c5f596fb8a9171b91941c3825bc4fcd176fe589ab8bbc7e1385453f1ea3d",
+            "6e87051f1deeb01fcd90335e0c4929a3620a1b2788bc952c3eff83a2091676c8"
+          ]
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "h": "L2/01_00.h.png",
+          "i": "L2/01_00.i.png",
+          "sha256": [
+            "8e0bd6767dfe2ead4b873b08bdea3f5cb3a7626cb964d39148849e5c598abff1",
+            "189ae6460fa3fcfc1bef86f89854b467108bd101940af1ab06ee1292696a799b"
+          ]
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "h": "L2/02_00.h.png",
+          "i": "L2/02_00.i.png",
+          "sha256": [
+            "05882191ec5b2f2e866d2e9e9b7e35c3fa06244c33fb9e4f71fd34d4b3c2f830",
+            "0ae73ea2ed97bf8063c324b117f6d880d384ae9e8605fd52edbd69b09f9a7b9c"
+          ]
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "h": "L2/00_01.h.png",
+          "i": "L2/00_01.i.png",
+          "sha256": [
+            "4b8102a535701b49c51889dcce2582105008fb1f3833beae210d0ef28cd3eaae",
+            "bf321aad9b5dea17349b7b6b6291e7b430cc6f6106dcf1b7d4484214a99c1b33"
+          ]
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "h": "L2/01_01.h.png",
+          "i": "L2/01_01.i.png",
+          "sha256": [
+            "87d922dac19a68c52fab8906799cbb9f228eb2d0ca35f2bf86e332a94d8912c1",
+            "3a248e409a560b45206db5b802a6a3ea1a5ed83b08752d415a2a768be000bcfe"
+          ]
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "h": "L2/02_01.h.png",
+          "i": "L2/02_01.i.png",
+          "sha256": [
+            "035cdaf75cd448e430ec7c6f9a87ea5196d07a9815afcd3d4b3be63017b65646",
+            "e9244a02478542046aa386805f4bef7a417c8880bd10761ae55b5ec4b9a7144f"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "px_per_cell": 8.0,
+      "tile_cells": 32.0,
+      "tiles_x": 2,
+      "tiles_y": 1,
+      "tiles": [
+        {
+          "x": 0,
+          "y": 0,
+          "h": "L3/00_00.h.png",
+          "i": "L3/00_00.i.png",
+          "sha256": [
+            "ef773b7071527398c4665bd4c571367b7e836da259bf1afd58cc7cb5a438f605",
+            "5b97f595782aac5e338d38a05417f73be8be38a4129a5e4a0f805c4f8994d127"
+          ]
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "h": "L3/01_00.h.png",
+          "i": "L3/01_00.i.png",
+          "sha256": [
+            "18ac02503f5829aff9c840a26c8b5ca8f5f99f1bedfa9fb3710ce42d7e144738",
+            "8f7d86e2e89ea2aa2937f8021c4052b972a54e9d63a79baaffb50a14b28a4c56"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "px_per_cell": 4.0,
+      "tile_cells": 64.0,
+      "tiles_x": 1,
+      "tiles_y": 1,
+      "tiles": [
+        {
+          "x": 0,
+          "y": 0,
+          "h": "L4/00_00.h.png",
+          "i": "L4/00_00.i.png",
+          "sha256": [
+            "82fdd5083f1936f17187b0e1227c60db57bb87b142733bee14b76f7e0a982779",
+            "fef835d4be7ba3410283eeb55d130a62c68c9d4dd5222849c03e1b1ddec81b0e"
+          ]
+        }
+      ]
+    }
+  ],
+  "towns": {
+    "file": "towns.json",
+    "count": 61,
+    "sha256": "8eb48f2535f54fe4adf6458d780bbbbe0640652735bd7a0cb0f79c75314f6fb8"
+  },
+  "roads_hash": "300f9c27acd28c0ad987de6a2f0e559f9e0fd809d23707b0f7daee82e4304f09",
+  "roads": {
+    "grid": "roads_grid.bin",
+    "segs": "roads_segs.bin",
+    "bucket_cells": 0.125,
+    "grid_size": [352, 256],
+    "segments": 10033,
+    "most": 29,
+    "kinds": ["highway", "road", "track", "sea-route", "teleport"],
+    "list": [
+      {"id": "holy-sword-highway", "kind": "highway", "canon": "CANON", "course": "CANON"},
+      {"id": "doldia-track", "kind": "track", "canon": "CANON", "course": "ESTIMATED"},
+      {"id": "ars-east-port-highway", "kind": "highway", "canon": "CANON", "course": "CANON"},
+      {"id": "wyvern-west-road", "kind": "road", "canon": "CANON", "course": "ESTIMATED"},
+      {"id": "millis-west-highway", "kind": "highway", "canon": "CANON", "course": "CANON"},
+      {"id": "wind-port-zant-port", "kind": "sea-route", "canon": "CANON", "course": "ESTIMATED"},
+      {"id": "west-port-east-port", "kind": "sea-route", "canon": "CANON", "course": "ESTIMATED"},
+      {"id": "asura-north-road", "kind": "road", "canon": "CANON", "course": "ESTIMATED"},
+      {"id": "sword-sanctum-road", "kind": "road", "canon": "ESTIMATED", "course": "ESTIMATED"},
+      {"id": "fittoa-road", "kind": "road", "canon": "CANON", "course": "ESTIMATED"},
+      {"id": "roa-buena-road", "kind": "road", "canon": "CANON", "course": "ESTIMATED"},
+      {"id": "sharia-rosenburg-road", "kind": "road", "canon": "CANON", "course": "ESTIMATED"},
+      {"id": "rosenburg-pipin-road", "kind": "road", "canon": "ESTIMATED", "course": "ESTIMATED"},
+      {"id": "sharia-teleport-track", "kind": "track", "canon": "CANON", "course": "ESTIMATED"},
+      {"id": "bazaar-track", "kind": "track", "canon": "CANON", "course": "ESTIMATED"},
+      {"id": "begaritt-regional-road", "kind": "road", "canon": "CANON", "course": "ESTIMATED"},
+      {"id": "rikarisu-wind-port-road", "kind": "road", "canon": "CANON", "course": "ESTIMATED"},
+      {"id": "migurd-track", "kind": "track", "canon": "CANON", "course": "ESTIMATED"},
+      {"id": "lower-jaw-pass", "kind": "road", "canon": "CANON", "course": "ESTIMATED"},
+      {"id": "fittoa-north-road", "kind": "road", "canon": "CANON", "course": "ESTIMATED"},
+      {"id": "latakia-fort-karon-road", "kind": "road", "canon": "CANON", "course": "ESTIMATED"},
+      {"id": "biheiril-south-road", "kind": "road", "canon": "CANON", "course": "ESTIMATED"},
+      {"id": "forest-of-no-return-track", "kind": "track", "canon": "CANON", "course": "ESTIMATED"},
+      {"id": "biheiril-east-road", "kind": "road", "canon": "ESTIMATED", "course": "ESTIMATED"},
+      {"id": "heirulil-ogre-island-sea", "kind": "sea-route", "canon": "CANON", "course": "ESTIMATED"}
+    ],
+    "sha256": [
+      "2a1e139d437e998dddbb52566b5114619132591d13f377da53dc93e739ac3dc0",
+      "3e1b6fbdc481a4d9ebb58e8413eed54b0fd2b34ccf79800e4aba3f8afc9a520b"
+    ]
+  },
+  "streams": {
+    "grid": "streams_grid.bin",
+    "segs": "streams_segs.bin",
+    "bucket_cells": 0.03,
+    "origin": [5.1, 10.29],
+    "grid_size": [1057, 569],
+    "segments": 1474,
+    "most": 8,
+    "list": [
+      {
+        "id": "bazaar-river",
+        "width": 0.0006,
+        "taper": 0.35,
+        "length": 0.543629,
+        "into": "bazaar",
+        "pts": [
+          [12.893, 26.872],
+          [12.89291, 26.88162],
+          [12.89313, 26.89029],
+          [12.89293, 26.89883],
+          [12.88955, 26.90713],
+          [12.88468, 26.91478],
+          [12.88742, 26.92356],
+          [12.89393, 26.93014],
+          [12.89823, 26.93774],
+          [12.89888, 26.94605],
+          [12.90388, 26.95341],
+          [12.91736, 26.9652],
+          [12.91307, 26.97238],
+          [12.90495, 26.97842],
+          [12.90272, 26.98845],
+          [12.9043, 26.99567],
+          [12.89998, 27.00241],
+          [12.89152, 27.00714],
+          [12.88349, 27.01441],
+          [12.88367, 27.02378],
+          [12.88842, 27.03101],
+          [12.8871, 27.03904],
+          [12.88181, 27.04718],
+          [12.88732, 27.05622],
+          [12.89679, 27.06001],
+          [12.90415, 27.06612],
+          [12.90721, 27.07247],
+          [12.90667, 27.08162],
+          [12.91269, 27.0891],
+          [12.91882, 27.09564],
+          [12.91988, 27.1012],
+          [12.91507, 27.10671],
+          [12.9084, 27.11395],
+          [12.90399, 27.12257],
+          [12.90411, 27.13083],
+          [12.89982, 27.13584],
+          [12.89327, 27.14226],
+          [12.88393, 27.14909],
+          [12.88493, 27.16186],
+          [12.89201, 27.16825],
+          [12.89335, 27.17524],
+          [12.8921, 27.18372],
+          [12.89718, 27.19203],
+          [12.90617, 27.19743],
+          [12.91483, 27.2013],
+          [12.918, 27.20815],
+          [12.91542, 27.21632],
+          [12.91992, 27.2255],
+          [12.92813, 27.23075],
+          [12.9285, 27.23916],
+          [12.92034, 27.24446],
+          [12.91315, 27.2513],
+          [12.91095, 27.25928],
+          [12.912, 27.26772],
+          [12.90969, 27.27601],
+          [12.91011, 27.28463],
+          [12.91097, 27.29301],
+          [12.91058, 27.3019],
+          [12.91193, 27.31141],
+          [12.91244, 27.3212]
+        ]
+      },
+      {
+        "id": "alteir-river",
+        "width": 0.0022,
+        "taper": 0.35,
+        "length": 1.483718,
+        "into": null,
+        "pts": [
+          [6.32, 10.3],
+          [6.291, 10.3081],
+          [6.24255, 10.32119],
+          [6.22325, 10.32672],
+          [6.11792, 10.35984],
+          [6.10831, 10.36273],
+          [6.08898, 10.36816],
+          [6.0599, 10.37599],
+          [6.02121, 10.38669],
+          [6.01145, 10.38906],
+          [5.97226, 10.3979],
+          [5.96252, 10.40034],
+          [5.92376, 10.41071],
+          [5.89446, 10.41761],
+          [5.86529, 10.42502],
+          [5.85551, 10.42712],
+          [5.84561, 10.42869],
+          [5.80586, 10.4344],
+          [5.78611, 10.43758],
+          [5.75625, 10.44132],
+          [5.74629, 10.44249],
+          [5.7363, 10.4433],
+          [5.71625, 10.4441],
+          [5.70623, 10.44476],
+          [5.69622, 10.44562],
+          [5.66625, 10.44906],
+          [5.65655, 10.44998],
+          [5.63743, 10.45458],
+          [5.62776, 10.45668],
+          [5.61865, 10.45939],
+          [5.60109, 10.46849],
+          [5.5921, 10.4729],
+          [5.5834, 10.47765],
+          [5.56733, 10.48964],
+          [5.55139, 10.50199],
+          [5.54416, 10.5091],
+          [5.52385, 10.53139],
+          [5.51084, 10.54668],
+          [5.49821, 10.56229],
+          [5.49197, 10.57018],
+          [5.48, 10.58637],
+          [5.47391, 10.59434],
+          [5.45497, 10.61775],
+          [5.42925, 10.6486],
+          [5.39824, 10.688],
+          [5.36023, 10.73465],
+          [5.33462, 10.76557],
+          [5.31566, 10.78896],
+          [5.30288, 10.80442],
+          [5.2963, 10.81196],
+          [5.28268, 10.82668],
+          [5.26925, 10.84159],
+          [5.23633, 10.87948],
+          [5.20248, 10.91653],
+          [5.19585, 10.92407],
+          [5.16988, 10.95468],
+          [5.15025, 10.97752],
+          [5.13043, 11.00018],
+          [5.1108, 11.023]
+        ]
+      },
+      {
+        "id": "nicolaus-river-upper",
+        "width": 0.0022,
+        "taper": 0.65,
+        "length": 1.440908,
+        "into": null,
+        "pts": [
+          [36.752, 23.735],
+          [36.76027, 23.81469],
+          [36.76523, 23.85441],
+          [36.77025, 23.90425],
+          [36.77986, 23.98378],
+          [36.7839, 24.02364],
+          [36.78655, 24.05351],
+          [36.7894, 24.10347],
+          [36.7912, 24.14349],
+          [36.79271, 24.16344],
+          [36.79319, 24.17336],
+          [36.79295, 24.18332],
+          [36.7915, 24.21334],
+          [36.79072, 24.23335],
+          [36.78966, 24.27339],
+          [36.78857, 24.30339],
+          [36.7878, 24.34345],
+          [36.78776, 24.3536],
+          [36.78992, 24.36314],
+          [36.78998, 24.37307],
+          [36.79055, 24.38324],
+          [36.78499, 24.39133],
+          [36.77795, 24.39874],
+          [36.76955, 24.40382],
+          [36.76006, 24.40725],
+          [36.75087, 24.41115],
+          [36.74177, 24.41524],
+          [36.71569, 24.43018],
+          [36.70666, 24.43476],
+          [36.69715, 24.43821],
+          [36.66872, 24.44798],
+          [36.65931, 24.45147],
+          [36.64979, 24.45467],
+          [36.61134, 24.46594],
+          [36.59221, 24.47181],
+          [36.58312, 24.47587],
+          [36.54688, 24.49292],
+          [36.51981, 24.50589],
+          [36.50236, 24.51567],
+          [36.46673, 24.53406],
+          [36.44915, 24.54358],
+          [36.44026, 24.54791],
+          [36.42178, 24.55546],
+          [36.40337, 24.56336],
+          [36.39426, 24.56752],
+          [36.36709, 24.58045],
+          [36.30496, 24.61298],
+          [36.2871, 24.62198],
+          [36.26959, 24.63162],
+          [36.2522, 24.6415],
+          [36.235, 24.65169],
+          [36.20937, 24.66732],
+          [36.2006, 24.67218],
+          [36.19171, 24.67676],
+          [36.15606, 24.69477],
+          [36.14769, 24.69993],
+          [36.12408, 24.71831],
+          [36.11755, 24.72567],
+          [36.10065, 24.75048]
+        ]
+      },
+      {
+        "id": "fort-karon-west-river",
+        "width": 0.002,
+        "taper": 0.35,
+        "length": 2.12396,
+        "into": null,
+        "pts": [
+          [15.58, 16.24],
+          [15.67888, 16.2234],
+          [15.6987, 16.22037],
+          [15.74835, 16.21332],
+          [15.76811, 16.20994],
+          [15.80754, 16.20259],
+          [15.82728, 16.19907],
+          [15.87684, 16.19157],
+          [15.89663, 16.18835],
+          [15.90651, 16.18661],
+          [15.91633, 16.1846],
+          [15.92598, 16.18236],
+          [15.93481, 16.17766],
+          [15.94361, 16.17823],
+          [15.9527, 16.18221],
+          [15.96225, 16.18457],
+          [15.97193, 16.18659],
+          [16.00166, 16.19061],
+          [16.04133, 16.19654],
+          [16.05126, 16.19788],
+          [16.09105, 16.20224],
+          [16.11101, 16.20312],
+          [16.15104, 16.2057],
+          [16.19108, 16.20799],
+          [16.2211, 16.21001],
+          [16.24113, 16.21097],
+          [16.26118, 16.21142],
+          [16.31135, 16.2114],
+          [16.32127, 16.21124],
+          [16.34116, 16.20957],
+          [16.35118, 16.209],
+          [16.37122, 16.20844],
+          [16.41137, 16.20864],
+          [16.44147, 16.20857],
+          [16.48162, 16.20886],
+          [16.50168, 16.2086],
+          [16.52171, 16.20756],
+          [16.55171, 16.20518],
+          [16.57173, 16.20386],
+          [16.60178, 16.20252],
+          [16.63184, 16.20146],
+          [16.64184, 16.20079],
+          [16.65184, 16.19987],
+          [16.68181, 16.19661],
+          [16.69181, 16.19574],
+          [16.70182, 16.19514],
+          [16.72186, 16.19457],
+          [16.76198, 16.19403],
+          [16.78204, 16.19396],
+          [16.81216, 16.19439],
+          [16.83222, 16.19416],
+          [16.85227, 16.19362],
+          [16.86228, 16.19306],
+          [16.87228, 16.19228],
+          [16.93228, 16.18709],
+          [16.94228, 16.18637],
+          [16.98232, 16.18395],
+          [17.03245, 16.18204],
+          [17.0525, 16.18155],
+          [17.09261, 16.18149],
+          [17.10264, 16.18128],
+          [17.11266, 16.18087],
+          [17.15271, 16.17844],
+          [17.16273, 16.17808],
+          [17.18278, 16.17799],
+          [17.23295, 16.17856],
+          [17.253, 16.17833],
+          [17.27305, 16.17782],
+          [17.32314, 16.17571],
+          [17.3532, 16.17483],
+          [17.39328, 16.17342],
+          [17.4033, 16.17321],
+          [17.44342, 16.17302],
+          [17.46347, 16.17257],
+          [17.5236, 16.17069],
+          [17.5837, 16.16802],
+          [17.62378, 16.1666],
+          [17.66384, 16.1648],
+          [17.6939, 16.1637]
+        ]
+      },
+      {
+        "id": "fort-karon-east-river",
+        "width": 0.0016,
+        "taper": 0.4,
+        "length": 0.254347,
+        "into": null,
+        "pts": [
+          [15.995, 15.93],
+          [15.99333, 15.94],
+          [15.99137, 15.94993],
+          [15.98923, 15.95981],
+          [15.98689, 15.96965],
+          [15.97912, 15.99897],
+          [15.96977, 16.03831],
+          [15.96191, 16.06762],
+          [15.95944, 16.07742],
+          [15.95732, 16.08735],
+          [15.95136, 16.11761],
+          [15.94253, 16.15792],
+          [15.9385, 16.1779]
+        ]
+      },
+      {
+        "id": "latakia-river",
+        "width": 0.0022,
+        "taper": 0.35,
+        "length": 2.544121,
+        "into": null,
+        "pts": [
+          [15.26, 16.84],
+          [15.2797, 16.83642],
+          [15.41784, 16.81256],
+          [15.45726, 16.80548],
+          [15.46716, 16.804],
+          [15.487, 16.80128],
+          [15.52674, 16.79625],
+          [15.54657, 16.79348],
+          [15.5862, 16.78764],
+          [15.61599, 16.78375],
+          [15.6358, 16.7809],
+          [15.64573, 16.77963],
+          [15.66565, 16.77752],
+          [15.71549, 16.77282],
+          [15.72544, 16.7717],
+          [15.75527, 16.76791],
+          [15.76523, 16.76678],
+          [15.7754, 16.76584],
+          [15.78558, 16.76652],
+          [15.80539, 16.76819],
+          [15.81522, 16.76769],
+          [15.8352, 16.76624],
+          [15.84522, 16.7657],
+          [15.8953, 16.76446],
+          [15.93531, 16.76254],
+          [15.96535, 16.76166],
+          [15.97536, 16.76126],
+          [15.98536, 16.76063],
+          [16.03526, 16.75648],
+          [16.0852, 16.75299],
+          [16.09517, 16.75211],
+          [16.1549, 16.74507],
+          [16.21472, 16.73942],
+          [16.22471, 16.73869],
+          [16.26471, 16.73658],
+          [16.31462, 16.73243],
+          [16.3946, 16.72791],
+          [16.41463, 16.72724],
+          [16.44472, 16.72701],
+          [16.46477, 16.72665],
+          [16.50479, 16.72481],
+          [16.53477, 16.72288],
+          [16.55473, 16.72115],
+          [16.57465, 16.71903],
+          [16.59456, 16.7167],
+          [16.6244, 16.71278],
+          [16.64432, 16.71056],
+          [16.68422, 16.70661],
+          [16.70421, 16.7051],
+          [16.71421, 16.70463],
+          [16.72423, 16.70437],
+          [16.75428, 16.70389],
+          [16.76429, 16.70355],
+          [16.81429, 16.70084],
+          [16.8443, 16.69949],
+          [16.89427, 16.69641],
+          [16.91427, 16.69545],
+          [16.92429, 16.6953],
+          [16.95439, 16.69545],
+          [16.97444, 16.69534],
+          [16.98445, 16.6951],
+          [16.99446, 16.69464],
+          [17.00445, 16.69396],
+          [17.0344, 16.69151],
+          [17.07431, 16.68795],
+          [17.10426, 16.68549],
+          [17.12423, 16.68394],
+          [17.14423, 16.68269],
+          [17.16425, 16.68206],
+          [17.1943, 16.68186],
+          [17.21433, 16.68138],
+          [17.26432, 16.67857],
+          [17.31436, 16.67697],
+          [17.36438, 16.67473],
+          [17.4044, 16.67319],
+          [17.4344, 16.67159],
+          [17.47437, 16.66887],
+          [17.49436, 16.66782],
+          [17.53437, 16.66603],
+          [17.57435, 16.66347],
+          [17.64437, 16.66024],
+          [17.69439, 16.65819],
+          [17.76441, 16.65499],
+          [17.7944, 16.6533]
+        ]
+      }
+    ],
+    "sha256": [
+      "54d22f0d4ee024201b4a748b1531fe9ce7ee3bc38361f3e67b3563d359989e0c",
+      "14faf900f372d8208b7f4c2b333bcd8450116e06e8d851feb7687971da470d91"
+    ]
+  },
+  "labels_hash": "d2dba95330c956a0b3b7e08d7c8f4f17ab38eaf25e3ef178fce84c7d9318bdb7",
+  "labels": {"file": "labels.json", "sha256": "f0cc73227b6478d7927deb478702b863647123ab4beeb6397514c666c4ce148c"}
+}
