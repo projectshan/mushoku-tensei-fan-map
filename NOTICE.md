@@ -6,8 +6,9 @@
 setting, place names, and characters are **© Rifujin na Magonote / MF Books /
 KADOKAWA / Mushoku Tensei Production Committee**.
 
-This repository is an unofficial, non-commercial fan project and is not
-affiliated with, endorsed by, or sponsored by the copyright holders. No
+This repository is an unofficial, non-commercial fan project created by
+[Shanjeeverse](https://www.youtube.com/channel/UC3S1VdWZdgb0bqEZ5DX6V-A) and
+is not affiliated with, endorsed by, or sponsored by the copyright holders. No
 official artwork, anime stills, or novel text are hosted in this repository.
 
 ## Third-Party Open-Source Assets

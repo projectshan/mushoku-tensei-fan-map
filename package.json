@@ -2,7 +2,11 @@
   "name": "mushoku-tensei-fan-map",
   "version": "1.0.0",
   "type": "module",
-  "description": "Unofficial open-source interactive 3D WebGL2 world atlas & Rudeus Journey Tracker for Mushoku Tensei.",
+  "description": "Unofficial open-source interactive 3D WebGL2 world atlas & Rudeus Journey Tracker for Mushoku Tensei — created by Shanjeeverse.",
+  "author": {
+    "name": "Shanjeeverse",
+    "url": "https://www.youtube.com/channel/UC3S1VdWZdgb0bqEZ5DX6V-A"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",

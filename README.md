@@ -2,7 +2,8 @@
 
 An unofficial, open-source, interactive **3D WebGL2 world atlas & Rudeus Journey Tracker** of the Six-Faced World from *Mushoku Tensei: Jobless Reincarnation* — built from scratch in TypeScript, Three.js, and custom GLSL3 shaders.
 
-**Live Demo:** https://mushoku-tensei-fan-map.pages.dev/
+**Created by:** [Shanjeeverse (YouTube)](https://www.youtube.com/channel/UC3S1VdWZdgb0bqEZ5DX6V-A)  
+**Live 3D Map:** https://mushoku-tensei-fan-map.pages.dev/
 
 ---
 
@@ -86,4 +87,4 @@ Contributions are welcome — bug fixes, shader improvements, mobile performance
 
 - **Source Code:** Licensed under the [MIT License](LICENSE).
 - **Third-Party & IP Notices:** See [NOTICE.md](NOTICE.md) and `public/fonts/OFL-*.txt` (SIL Open Font License 1.1).
-- **Disclaimer:** This is an unofficial, non-commercial fan project created by **Shanjeeverse** and community contributors. *Mushoku Tensei: Jobless Reincarnation* is © Rifujin na Magonote / MF Books / KADOKAWA / Mushoku Tensei Production Committee. No official artwork, anime stills, or novel text are hosted in this repository.
+- **Disclaimer:** This is an unofficial, non-commercial fan project created by [**Shanjeeverse**](https://www.youtube.com/channel/UC3S1VdWZdgb0bqEZ5DX6V-A) and community contributors. *Mushoku Tensei: Jobless Reincarnation* is © Rifujin na Magonote / MF Books / KADOKAWA / Mushoku Tensei Production Committee. No official artwork, anime stills, or novel text are hosted in this repository.

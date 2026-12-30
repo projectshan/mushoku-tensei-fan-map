@@ -140,6 +140,14 @@ const CSS = `
 .mt-about h3:first-child { margin-top: 2px; }
 .mt-about p { font-size: 14.5px; line-height: 1.55; margin: 0 0 8px; color: var(--ink2); }
 .mt-about p b { color: var(--ink); }
+.mt-about a { color: var(--acc); text-decoration: none; }
+.mt-about a:hover { text-decoration: underline; }
+.mt-about-links { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 12px; }
+.mt-about-links a { display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 12px; border-radius: 99px;
+  border: 1px solid rgba(244,187,76,0.42); background: rgba(244,187,76,0.1); color: #fff; font-size: 12.5px; font-weight: 700; text-decoration: none; }
+.mt-about-links a:hover { background: rgba(244,187,76,0.2); border-color: var(--acc); text-decoration: none; }
+.mt-intro-foot a { color: var(--acc); font-weight: 700; text-decoration: none; }
+.mt-intro-foot a:hover { text-decoration: underline; }
 
 .mt-intro { position: fixed; inset: 0; z-index: 60; pointer-events: auto; display: flex; flex-direction: column; align-items: center; justify-content: center;
   padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); overflow-y: auto;
@@ -387,7 +395,7 @@ export async function startViewer(engine: Engine, canvas: HTMLCanvasElement, ter
       + `<div class="mt-intro-act"><div class="mt-intro-load"><div class="mt-intro-bar"><i></i></div><span class="mt-intro-msg">Preparing terrain &amp; shaders…</span></div>`
       + `<button type="button" class="mt-enter">Enter the World</button><span class="mt-intro-tap">Or tap any postcard to jump straight there</span></div>`
       + `<p class="mt-intro-hint">Drag to pan · Pinch or scroll to zoom · Two fingers or right-drag to tilt</p>`
-      + `<div class="mt-intro-foot">Fan-made by Shanjeeverse · © Rifujin na Magonote / KADOKAWA (Unofficial)</div>`
+      + `<div class="mt-intro-foot">Fan-made by <a href="https://www.youtube.com/channel/UC3S1VdWZdgb0bqEZ5DX6V-A" target="_blank" rel="noopener noreferrer">Shanjeeverse</a> · © Rifujin na Magonote / KADOKAWA (Unofficial)</div>`
       + `</div>`
       + `<div class="mt-shot-band bot">${shotBtn(1)}${shotBtn(4)}${shotBtn(5)}</div>`
       + `</div>`;
@@ -550,12 +558,16 @@ export async function startViewer(engine: Engine, canvas: HTMLCanvasElement, ter
     const body = el('div', 'mt-body mt-about');
     body.innerHTML =
       `<h3>Unofficial Fan Project</h3>`
-      + `<p>Created by <b>Shanjeeverse</b>. This is a free, non-commercial, fan-made interactive 3D atlas built for readers and viewers of <i>Mushoku Tensei</i>.</p>`
+      + `<p>Created by <a href="https://www.youtube.com/channel/UC3S1VdWZdgb0bqEZ5DX6V-A" target="_blank" rel="noopener noreferrer"><b>Shanjeeverse</b></a>. This is a free, non-commercial, fan-made interactive 3D atlas built for readers and viewers of <i>Mushoku Tensei</i>.</p>`
+      + `<div class="mt-about-links">`
+      + `<a href="https://www.youtube.com/channel/UC3S1VdWZdgb0bqEZ5DX6V-A" target="_blank" rel="noopener noreferrer">▶ Shanjeeverse on YouTube ↗</a>`
+      + `<a href="https://github.com/projectshan/mushoku-tensei-fan-map" target="_blank" rel="noopener noreferrer">Open-Source Code (GitHub) ↗</a>`
+      + `</div>`
       + `<h3>Copyright &amp; Disclaimer</h3>`
       + `<p><i>Mushoku Tensei: Jobless Reincarnation</i> (無職転生 〜異世界行ったら本気だす〜) is <b>© Rifujin na Magonote / MF Books / KADOKAWA / Mushoku Tensei Production Committee</b>.</p>`
       + `<p>This project is unofficial and is not affiliated with, endorsed, or sponsored by the copyright holders. No official artwork, anime stills, or novel text are hosted here.</p>`
       + `<h3>Open-Source Licenses</h3>`
-      + `<p>3D engine powered by <b>Three.js</b> (MIT License). Map and interface typography set in <b>Lexend</b>, <b>Cinzel</b>, and <b>Cormorant Garamond</b> (SIL Open Font License 1.1).</p>`;
+      + `<p>Map source code released under the <b>MIT License</b>. 3D engine powered by <b>Three.js</b> (MIT License). Map and interface typography set in <b>Lexend</b>, <b>Cinzel</b>, and <b>Cormorant Garamond</b> (SIL Open Font License 1.1).</p>`;
     side.innerHTML = '';
     side.classList.add('fit');
     side.append(head('About & Credits', 'Unofficial Fan Atlas', { back: openSet, backLabel: '‹ Settings', close: closeSide }), body);
